@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeTunes - Music Player</title>
+  <meta name="description" content="VibeTunes - A modern dark-themed music player with Deezer integration">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- Header -->
+    <header id="app-header">
+      <h1 id="app-logo">VibeTunes</h1>
+      <div id="search-container">
+        <svg id="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="search-input" type="text" placeholder="Search songs, artists...">
+      </div>
+    </header>
+    <!-- Main Player Section -->
+    <main id="player-section">
+      <div id="player-card">
+        <!-- Album Cover -->
+        <div id="album-cover-container">
+          <div id="album-glow"></div>
+          <img id="album-cover" src="https://e-cdns-images.dzcdn.net/images/cover/2e018122cb56986277102d2041a592c8/500x500-000000-80-0-0.jpg" alt="Album Cover">
+        </div>
+        <!-- Song Info -->
+        <div id="song-info">
+          <h2 id="song-title">Loading...</h2>
+          <p id="artist-name">Fetching music from Deezer</p>
+        </div>
+        <!-- Progress Bar -->
+        <div id="progress-container">
+          <div id="progress-bar">
+            <div id="progress-fill">
+              <div id="progress-thumb"></div>
+            </div>
+          </div>
+          <div id="time-display">
+            <span id="current-time">0:00</span>
+            <span id="total-time">0:30</span>
+          </div>
+        </div>
+        <!-- Controls -->
+        <div id="controls-container">
+          <button id="prev-button" class="control-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon>
+              <line x1="5" x2="5" y1="19" y2="5"></line>
+            </svg>
+          </button>
+          <button id="play-button" class="play-btn">
+            <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            </svg>
+            <svg id="pause-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+          </button>
+          <button id="next-button" class="control-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" x2="19" y1="5" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+    <!-- Top Tracks Section -->
+    <section id="top-tracks-section">
+      <h3 id="top-tracks-title">Top Tracks from Deezer</h3>
+      <div id="tracks-scroll-container">
+        <div id="track-1" class="track-card">
+          <div class="track-cover-container">
+            <div class="track-overlay"></div>
+            <img id="track-1-cover" src="https://e-cdns-images.dzcdn.net/images/cover/2e018122cb56986277102d2041a592c8/250x250-000000-80-0-0.jpg" alt="Album Cover">
+            <button id="track-1-play" class="track-play-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </button>
+          </div>
+          <h4 id="track-1-title" class="track-title">Loading...</h4>
+          <p id="track-1-artist" class="track-artist">Loading...</p>
+        </div>
+        <div id="track-2" class="track-card">
+          <div class="track-cover-container">
+            <div class="track-overlay"></div>
+            <img id="track-2-cover" src="https://e-cdns-images.dzcdn.net/images/cover/4bcb978dc48e4f4d76d45c8e2e04c281/250x250-000000-80-0-0.jpg" alt="Album Cover">
+            <button id="track-2-play" class="track-play-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </button>
+          </div>
+          <h4 id="track-2-title" class="track-title">Loading...</h4>
+          <p id="track-2-artist" class="track-artist">Loading...</p>
+        </div>
+        <div id="track-3" class="track-card">
+          <div class="track-cover-container">
+            <div class="track-overlay"></div>
+            <img id="track-3-cover" src="https://e-cdns-images.dzcdn.net/images/cover/8b06d8c8b7bd2f4ba3ab981b3b872c17/250x250-000000-80-0-0.jpg" alt="Album Cover">
+            <button id="track-3-play" class="track-play-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </button>
+          </div>
+          <h4 id="track-3-title" class="track-title">Loading...</h4>
+          <p id="track-3-artist" class="track-artist">Loading...</p>
+        </div>
+        <div id="track-4" class="track-card">
+          <div class="track-cover-container">
+            <div class="track-overlay"></div>
+            <img id="track-4-cover" src="https://e-cdns-images.dzcdn.net/images/cover/91c3e8b5de1a5e15d5a8a6f9b4c3c3a7/250x250-000000-80-0-0.jpg" alt="Album Cover">
+            <button id="track-4-play" class="track-play-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </button>
+          </div>
+          <h4 id="track-4-title" class="track-title">Loading...</h4>
+          <p id="track-4-artist" class="track-artist">Loading...</p>
+        </div>
+        <div id="track-5" class="track-card">
+          <div class="track-cover-container">
+            <div class="track-overlay"></div>
+            <img id="track-5-cover" src="https://e-cdns-images.dzcdn.net/images/cover/7e3b0d5b5c5c5c5c5c5c5c5c5c5c5c5c/250x250-000000-80-0-0.jpg" alt="Album Cover">
+            <button id="track-5-play" class="track-play-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </button>
+          </div>
+          <h4 id="track-5-title" class="track-title">Loading...</h4>
+          <p id="track-5-artist" class="track-artist">Loading...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
